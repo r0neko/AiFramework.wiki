@@ -1,4 +1,4 @@
-# **_This section is still under development and the following documentation is showcasing future changes in the structure of AiFramework. They don't exist in the current versions._**
+**_This section is still under development and the following documentation is showcasing future changes in the structure of AiFramework. They don't exist in the current versions._**
 
 ## How do I create an app?
 In order to create a AiFramework app, you firstly need to make a base app class which inherits from `ai_framework::framework::AppHost`, then implement the drawing(and updating) routine(s) accordingly. The following code will show you an example of how your class may look like:

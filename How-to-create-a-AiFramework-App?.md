@@ -1,7 +1,7 @@
 **_This section is still under development and the following documentation is showcasing future changes in the structure of AiFramework. They don't exist in the current versions._**
 
 ## How do I create an app?
-You should first create a base app class that inherits from "ai framework::framework::AppHost" in order to produce a AiFramework application. The drawing(and updating) routine(s) must then be implemented as necessary. You can see a sample of how your class might look by using the code below as an example:
+You should first create a base app class that inherits from `ai_framework::framework::AppBase` in order to produce a AiFramework application. The drawing(and updating) routine(s) must then be implemented as necessary. You can see a sample of how your class might look by using the code below as an example:
 
 ```cpp
 // include/my_cool_app.hpp
@@ -15,7 +15,7 @@ You should first create a base app class that inherits from "ai framework::frame
 using ai_framework::framework;
 
 // C-style class
-struct MyCoolApp : AppHost {
+struct MyCoolApp : AppBase {
      // optional, will be called when the app first starts up
      void on_start() override {};
 
@@ -31,7 +31,7 @@ struct MyCoolApp : AppHost {
 #endif
 ```
 ## How to execute my app?
-After developing the app class, you surely want a cool way to display your wonderful app of the future. For this, you must construct an instance of either the "DesktopAppRunner" class (for Windows/Linux) or the "MobileAppRunner" class (for Android) and then call the "set app(const AppHost& app)" setter method. Doing so will allow to run the application by invoking the 'run()' method that the particular runner has implemented.
+After developing the app class, you surely want a cool way to display your wonderful app of the future. For this, you must construct an instance of either the `DesktopAppHost` class (for Windows/Linux) or the `DesktopAppHost` class (for Android) and then call the `set_app(const AppBase& app)` setter method. Doing so will allow to run the application by invoking the `run()` method that the particular host has implemented.
 
 In a desktop environment, this is how you would do it:
 
@@ -44,15 +44,15 @@ In a desktop environment, this is how you would do it:
 using ai_framework::framework;
 
 MyCoolApp cool_app;
-DesktopAppRunner runner;
+DesktopAppHost host;
 
 int main() {
-     runner.set_app(cool_app);
-     return runner.run();
+     host.set_app(cool_app);
+     return host.run();
 }
 ```
 
-In a mobile environment, especially in Android, I'm implementing a JNI interface between a wrapper class in our Java app and the C++ side. You would mostly do the same, except you won't run the app. Instead, the runner will expose certain additional methods that you may use from your JNI interface.
+In a mobile environment, especially in Android, we are implementing a JNI interface between a wrapper class in our Java app and the C++ side. You would mostly do the same, except you won't `run()` the app from the host. Instead, the host will expose certain additional methods that you may use from your JNI interface.
 
 _Yes, I know. This is not a proper way to execute the application. It will be eventually switched to a different approach._
 
@@ -71,13 +71,13 @@ An example would be this:
 using ai_framework::framework;
 
 MyCoolApp cool_app;
-MobileAppRunner runner;
+MobileAppHost host;
 
 void app::init() {
-     runner.set_app(cool_app);
+     host.set_app(cool_app);
 }
 
 void app::draw() {
-     runner.draw();
+     host.draw();
 }
 ```

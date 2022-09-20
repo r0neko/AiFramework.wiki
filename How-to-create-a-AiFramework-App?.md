@@ -1,7 +1,7 @@
 **_This section is still under development and the following documentation is showcasing future changes in the structure of AiFramework. They don't exist in the current versions._**
 
 ## How do I create an app?
-In order to create a AiFramework app, you firstly need to make a base app class which inherits from `ai_framework::framework::AppHost`, then implement the drawing(and updating) routine(s) accordingly. The following code will show you an example of how your class may look like:
+You should first create a base app class that inherits from "ai framework::framework::AppHost" in order to produce a AiFramework application. The drawing(and updating) routine(s) must then be implemented as necessary. You can see a sample of how your class might look by using the code below as an example:
 
 ```cpp
 // include/my_cool_app.hpp
@@ -31,7 +31,7 @@ struct MyCoolApp : AppHost {
 #endif
 ```
 ## How to execute my app?
-After creating the app class, you surely want a cool way to show your future awesome app. For this, you need to make a `DesktopAppRunner` instance if you're using a Desktop platform(Windows/Linux) or `MobileAppRunner` if you're using a Mobile platform(Android), and then you need to call the `set_app(const AppHost& app)` setter method. This will eventually run your application by calling the `run()` method implemented by the specific runner.
+After developing the app class, you surely want a cool way to display your wonderful app of the future. For this, you must construct an instance of either the "DesktopAppRunner" class (for Windows/Linux) or the "MobileAppRunner" class (for Android) and then call the "set app(const AppHost& app)" setter method. Doing so will allow to run the application by invoking the 'run()' method that the particular runner has implemented.
 
 In a desktop environment, this is how you would do it:
 
@@ -52,9 +52,9 @@ int main() {
 }
 ```
 
-In a mobile environment, especially in Android, I'm implementing a JNI interface between a wrapper class in our Java app and the C++ side. You would mostly do the same, except you won't run the app. Instead, you will have some new methods exposed by the runner, which can be called from your Java app through the JNI interface.
+In a mobile environment, especially in Android, I'm implementing a JNI interface between a wrapper class in our Java app and the C++ side. You would mostly do the same, except you won't run the app. Instead, the runner will expose certain additional methods that you may use from your JNI interface.
 
-_Yes, I know. This is not a proper way to run the app. It will be eventually switched to another method._
+_Yes, I know. This is not a proper way to execute the application. It will be eventually switched to a different approach._
 
 An example would be this:
 

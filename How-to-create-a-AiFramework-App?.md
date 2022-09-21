@@ -59,23 +59,19 @@ An example would be this:
 ```cpp
 // app/src/cpp/app_main.cpp
 
-#include <ai_framework.hpp>
 #include <my_cool_app.hpp>
 
-// this header would have two methods implemented under the app namespace: init and draw.
-// they would be called from JNI. more clarification will be given soon.
+// this header would have one method implemented under the 'app' namespace, more exactly 'draw'
+// we would call this from our JNI wrapper whenever we need to render our app.
 #include <app_impl.h>
 
 using ai_framework::framework;
 
-MyCoolApp cool_app;
-MobileAppHost host;
-
-void app::init() {
-     host.set_app(cool_app);
-}
+MobileAppHost host(new MyCoolApp);
 
 void app::draw() {
-     host.draw();
+     // the run method exposed by the MobileAppHost will handle the initialization and the rendering of the app.
+     // this method must be called in every frame.
+     host.run();
 }
 ```

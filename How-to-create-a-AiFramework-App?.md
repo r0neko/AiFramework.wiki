@@ -12,10 +12,8 @@ You should first create a base app class that inherits from `ai_framework::frame
 
 #include <ai_framework.hpp>
 
-using ai_framework::framework;
-
 // C-style class
-struct MyCoolApp : AppBase {
+struct MyCoolApp : ai_framework::framework::AppBase {
      // optional, will be called when the app first starts up
      void on_start() override {};
 
@@ -38,16 +36,16 @@ In a desktop environment, this is how you would do it:
 ```cpp
 // src/app.cpp
 
-#include <ai_framework.hpp>
+// notice that we didn't include ai_framework.hpp.
+// it is already included by our app's header
 #include <my_cool_app.hpp>
 
 using ai_framework::framework;
 
-MyCoolApp cool_app;
-DesktopAppHost host;
+// this is also accepted. or you can set the app by using the 'set_app' method
+DesktopAppHost host(new MyCoolApp);
 
 int main() {
-     host.set_app(cool_app);
      return host.run();
 }
 ```

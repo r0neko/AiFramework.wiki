@@ -7,7 +7,7 @@ On a mobile platform, it would not create a window, but it would directly use th
 
 # How do I access the App Host?
 
-If you want to access it from your app, you can use the `app_host` property which is stored publicly in the app instance.
+If you want to access it from your app, you can use the `std::shared_ptr<ai_framework::framework::IAppHost> app_host` property which is stored publicly in the `ai_framework::framework::AppBase` instance.
 
 **NOTE:** Each platform type has a specific implementation of the app host, so you need to cast to the appropriate type of implementation to use your function.
 

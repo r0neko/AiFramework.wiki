@@ -1,6 +1,6 @@
 **_This section is still under development and the following documentation is showcasing future changes in the structure of AiFramework. They don't exist in the current versions._**
 
-## How do I create an app?
+# How do I create an app?
 You should first create a base app class that inherits from `ai_framework::framework::AppBase` in order to produce a AiFramework application. The drawing (and updating) routine(s) must then be implemented as necessary. You can see a sample of how your class might look by using the code below as an example:
 
 ```cpp
@@ -28,7 +28,7 @@ struct MyCoolApp : ai_framework::framework::AppBase {
 
 #endif
 ```
-## How to execute my app?
+# How to execute my app?
 After developing the app class, you surely want a cool way to display your wonderful app of the future. For this, you must construct an instance of either the `DesktopAppHost` class (for Windows/Linux) or the `MobileAppHost` class (for Android) and then call the `IAppHost::set_app(std::shared_ptr<AppBase> app)` or `IAppHost::set_app(AppBase* app)` setter method. Doing so will allow to run the application by invoking the `run()` method that the particular host has implemented.
 
 In a desktop environment, this is how you would do it:
